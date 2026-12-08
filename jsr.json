@@ -1,6 +1,6 @@
 {
   "name": "@sessions/apps",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "Apache-2.0",
   "exports": {
     ".": "./build/package/index.js",
@@ -14,6 +14,12 @@
     "./config": "./build/package/config.js",
     "./cli": "./build/package/cli/index.js",
     "./cli/handoff": "./build/package/cli/handoff.js"
+  },
+  "imports": {
+    "preact": "npm:preact@^10.19.0",
+    "preact/hooks": "npm:preact@^10.19.0/hooks",
+    "react": "npm:react@^19.0.0",
+    "react-dom/client": "npm:react-dom@^19.0.0/client"
   },
   "publish": {
     "include": [

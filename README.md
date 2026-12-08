@@ -89,7 +89,12 @@ deno add jsr:@sessions/apps
 ```
 
 Use npm everywhere else: through JSR's npm compatibility layer the package
-comes without its type declarations.
+comes without its type declarations. JSR doesn't let a package add to the
+global types, so from JSR the elements' tags aren't in
+`HTMLElementTagNameMap` (from npm they are): type a lookup by hand, as in
+`document.querySelector<Elements['sessions-button']>('sessions-button')` with
+`import type {Elements} from '@sessions/apps/elements'`. The React
+bindings from JSR need React 19.
 
 JSR has no command-line tools, so use npm for the `sessions` command. From
 npm, ESM CDNs serve the modules too, for a quick try in a browser: for example

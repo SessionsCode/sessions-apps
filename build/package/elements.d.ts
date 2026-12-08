@@ -301,7 +301,3 @@ export interface Elements {
 }
 export type ElementName = keyof Elements;
 export { ELEMENT_NAMES, ELEMENT_DEFINITIONS, type ElementDefinition, type ElementTagName, } from './element-definitions.ts';
-declare global {
-    interface HTMLElementTagNameMap extends Elements {
-    }
-}

@@ -2,7 +2,7 @@
   "name": "@sessions.code/apps",
   "description": "Build apps for Sessions: the extension API, the sessions-* elements, Preact and React bindings, and the `sessions` command line.",
   "type": "module",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "Apache-2.0",
   "homepage": "https://github.com/SessionsCode/sessions-apps#readme",
   "repository": {
@@ -21,7 +21,9 @@
     "schema",
     "README.md",
     "LICENSE",
-    "NOTICE"
+    "NOTICE",
+    "build/npm-types",
+    "!build/package/**/*.d.ts"
   ],
   "sideEffects": [
     "./build/package/elements.js",
@@ -30,47 +32,47 @@
   ],
   "exports": {
     ".": {
-      "types": "./build/package/index.d.ts",
+      "types": "./build/npm-types/index.d.ts",
       "default": "./build/package/index.js"
     },
     "./preact": {
-      "types": "./build/package/preact.d.ts",
+      "types": "./build/npm-types/preact.d.ts",
       "default": "./build/package/preact.js"
     },
     "./react": {
-      "types": "./build/package/react.d.ts",
+      "types": "./build/npm-types/react.d.ts",
       "default": "./build/package/react.js"
     },
     "./elements": {
-      "types": "./build/package/elements.d.ts",
+      "types": "./build/npm-types/elements.d.ts",
       "default": "./build/package/elements.js"
     },
     "./element-definitions": {
-      "types": "./build/package/element-definitions.d.ts",
+      "types": "./build/npm-types/element-definitions.d.ts",
       "default": "./build/package/element-definitions.js"
     },
     "./targets": {
-      "types": "./build/package/targets.d.ts",
+      "types": "./build/npm-types/targets.d.ts",
       "default": "./build/package/targets.js"
     },
     "./api": {
-      "types": "./build/package/api.d.ts",
+      "types": "./build/npm-types/api.d.ts",
       "default": "./build/package/api.js"
     },
     "./localization": {
-      "types": "./build/package/localization.d.ts",
+      "types": "./build/npm-types/localization.d.ts",
       "default": "./build/package/localization.js"
     },
     "./config": {
-      "types": "./build/package/config.d.ts",
+      "types": "./build/npm-types/config.d.ts",
       "default": "./build/package/config.js"
     },
     "./cli": {
-      "types": "./build/package/cli/index.d.ts",
+      "types": "./build/npm-types/cli/index.d.ts",
       "default": "./build/package/cli/index.js"
     },
     "./cli/handoff": {
-      "types": "./build/package/cli/handoff.d.ts",
+      "types": "./build/npm-types/cli/handoff.d.ts",
       "default": "./build/package/cli/handoff.js"
     }
   },

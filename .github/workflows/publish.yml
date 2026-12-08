@@ -109,9 +109,10 @@ jobs:
             # `jsr publish` resolves every import, the optional Preact and
             # React peers included (they are the dev dependencies).
             npm install --ignore-scripts --no-audit --no-fund --no-package-lock
-            # The compiled modules carry their own `.d.ts` (`@ts-self-types`);
-            # the element registry's `declare global` is what JSR calls a slow
-            # type. `--allow-dirty`: the install above leaves `node_modules/`
+            # The compiled modules carry their own `.d.ts` (`@ts-self-types`),
+            # without npm's `declare global`, which JSR refuses outright.
+            # `--allow-slow-types`: a declaration JSR's checker can't follow
+            # shouldn't hold up a release npm already has. `--allow-dirty`: the install above leaves `node_modules/`
             # in the checkout, and `publish.include` keeps it out. Pinned
             # because this job can mint a publishing token.
             npx --yes jsr@0.16.1 publish --allow-slow-types --allow-dirty
