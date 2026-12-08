@@ -1,5 +1,5 @@
-import { DeveloperApi, type RemoteApp } from '../api.ts';
-import { type LocalApp } from '../config.ts';
+import { DeveloperApi, type RemoteApp } from '../api.js';
+import { type LocalApp } from '../config.js';
 /**
  * Finds the production app for the local one by handle, creating it on the
  * first push, and keeps its name and description in step with the config.

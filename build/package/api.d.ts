@@ -2,9 +2,9 @@ import type { ReadonlySignal } from '@preact/signals-core';
 import type { ThreadSignalSerialization } from '@quilted/threads/signals';
 import type { RemoteConnection } from '@remote-dom/core';
 import type { RemoteRootElement } from '@remote-dom/core/elements';
-import type { TranslationReplacements, Translations } from './localization.ts';
-import type { UIExtensionTarget } from './targets.ts';
-export type { TranslationDictionary, TranslationReplacements, TranslationValue, Translations, } from './localization.ts';
+import type { TranslationReplacements, Translations } from './localization.js';
+import type { UIExtensionTarget } from './targets.js';
+export type { TranslationDictionary, TranslationReplacements, TranslationValue, Translations, } from './localization.js';
 /** The extension API version this package speaks. */
 export type ApiVersion = '2026-09';
 export declare const API_VERSION: ApiVersion;

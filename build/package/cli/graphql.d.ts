@@ -1,7 +1,7 @@
 import type { Plugin } from 'esbuild';
 import { type DocumentNode, type GraphQLSchema, type OperationDefinitionNode } from 'graphql';
-import { type UIExtensionTarget } from '../targets.ts';
-import { PrintableError } from './ui.ts';
+import { type UIExtensionTarget } from '../targets.js';
+import { PrintableError } from './ui.js';
 /** Where the packed package keeps the extension API schema. */
 export declare const PACKAGED_SCHEMA_PATH = "schema/extensions.graphql";
 /**

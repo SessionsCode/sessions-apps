@@ -2,7 +2,7 @@
   "name": "@sessions.code/apps",
   "description": "Build apps for Sessions: the extension API, the sessions-* elements, Preact and React bindings, and the `sessions` command line.",
   "type": "module",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "license": "Apache-2.0",
   "homepage": "https://github.com/SessionsCode/sessions-apps#readme",
   "repository": {

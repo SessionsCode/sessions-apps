@@ -1,4 +1,4 @@
-import { type AppConfiguration, type ExtensionConfiguration, type ExtensionTargetConfiguration } from '../config.ts';
+import { type AppConfiguration, type ExtensionConfiguration, type ExtensionTargetConfiguration } from '../config.js';
 /** The upload endpoint's limit for an image. */
 export declare const MAX_ICON_BYTES: number;
 export interface LocalApp {

@@ -1,5 +1,5 @@
-import type { Api, RenderExtension } from '../api.ts';
-import type { UIExtensionTarget } from '../targets.ts';
+import type { Api, RenderExtension } from '../api.js';
+import type { UIExtensionTarget } from '../targets.js';
 /**
  * Shared by the Preact and React `extension()`: resolve the overloads, and
  * hand the framework the root and the target's API (with its signals adopted

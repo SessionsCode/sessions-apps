@@ -1,7 +1,7 @@
 import type { GraphQLSchema } from 'graphql';
-import type { LocalApp, LocalExtension, LocalExtensionTarget } from './config.ts';
-import { type GraphQLDocumentFile } from './graphql.ts';
-import { type ExtensionTranslation } from './translations.ts';
+import type { LocalApp, LocalExtension, LocalExtensionTarget } from './config.js';
+import { type GraphQLDocumentFile } from './graphql.js';
+import { type ExtensionTranslation } from './translations.js';
 /** Where `sessions build` writes bundles, relative to the app root. */
 export declare const BUILD_DIRECTORY = ".sessions/build";
 export interface BuiltTarget {

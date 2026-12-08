@@ -4,8 +4,8 @@
  * listeners, and the prop types derived from the element definitions.
  */
 import type { RemoteEvent } from '@remote-dom/core/elements';
-import { type ElementTagName } from '../element-definitions.ts';
-import type { BadgeAttributes, BannerAttributes, ButtonAttributes, ButtonEvents, DetailRowAttributes, DetailRowSkeletonAttributes, DisclosureAttributes, DisclosureEvents, DisclosureGroupAttributes, EmbedAttributes, FormAttributes, FormEvents, GridAttributes, HeadingAttributes, ImageAttributes, LinkAttributes, OptionAttributes, SectionAttributes, SelectAttributes, SelectEvents, SkeletonHeadingAttributes, SkeletonTextAttributes, StackAttributes, SwitchAttributes, SwitchEvents, TextAttributes, TextFieldAttributes, TextFieldEvents } from '../elements.ts';
+import { type ElementTagName } from '../element-definitions.js';
+import type { BadgeAttributes, BannerAttributes, ButtonAttributes, ButtonEvents, DetailRowAttributes, DetailRowSkeletonAttributes, DisclosureAttributes, DisclosureEvents, DisclosureGroupAttributes, EmbedAttributes, FormAttributes, FormEvents, GridAttributes, HeadingAttributes, ImageAttributes, LinkAttributes, OptionAttributes, SectionAttributes, SelectAttributes, SelectEvents, SkeletonHeadingAttributes, SkeletonTextAttributes, StackAttributes, SwitchAttributes, SwitchEvents, TextAttributes, TextFieldAttributes, TextFieldEvents } from '../elements.js';
 type CamelCase<S extends string> = S extends `${infer Head}-${infer Tail}` ? `${Head}${Capitalize<CamelCase<Tail>>}` : S;
 /**
  * Component props for an element's attributes: kebab-case attribute names

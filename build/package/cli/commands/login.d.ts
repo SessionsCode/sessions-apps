@@ -1,4 +1,4 @@
-import { AUTHORIZE_PATH } from '../handoff.ts';
+import { AUTHORIZE_PATH } from '../handoff.js';
 export { AUTHORIZE_PATH };
 /**
  * `sessions login`: starts a loopback HTTP server, opens the browser on the

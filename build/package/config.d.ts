@@ -1,4 +1,4 @@
-import type { UIExtensionTarget } from './targets.ts';
+import type { UIExtensionTarget } from './targets.js';
 /**
  * `sessions.app.json`, at the root of an app project.
  *

@@ -4,4 +4,4 @@
  */
 export declare function build({ root }?: {
     root?: string;
-}): Promise<import("../build.ts").BuiltExtension[]>;
+}): Promise<import("../build.js").BuiltExtension[]>;

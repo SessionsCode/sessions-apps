@@ -300,4 +300,4 @@ export interface Elements {
     'remote-fragment': RemoteFragmentElement;
 }
 export type ElementName = keyof Elements;
-export { ELEMENT_NAMES, ELEMENT_DEFINITIONS, type ElementDefinition, type ElementTagName, } from './element-definitions.ts';
+export { ELEMENT_NAMES, ELEMENT_DEFINITIONS, type ElementDefinition, type ElementTagName, } from './element-definitions.js';

@@ -1,5 +1,5 @@
-import type { RenderExtension, RenderTarget } from './api.ts';
-import type { UIExtensionTarget } from './targets.ts';
+import type { RenderExtension, RenderTarget } from './api.js';
+import type { UIExtensionTarget } from './targets.js';
 /**
  * Declares a target's module. The module's default export *is* the returned
  * function; naming the target gives you that target's typed `api`, and a

@@ -20,17 +20,17 @@
  * `react` and `react-dom` are optional peer dependencies of `@sessions/apps`; install them
  * alongside to use this entry.
  */
-import './framework/react-dom-shim.ts';
+import './framework/react-dom-shim.js';
 import { type FunctionComponent, type ReactNode as ComponentChildren } from 'react';
 import { batch, computed, effect, signal, untracked, type ReadonlySignal, type Signal } from '@preact/signals-core';
-import type { Api, RenderExtension, TargetApi } from './api.ts';
-import type { UIExtensionTarget } from './targets.ts';
-export type * from './framework/components.ts';
-export type { ExtensionModel } from './framework/model.ts';
+import type { Api, RenderExtension, TargetApi } from './api.js';
+import type { UIExtensionTarget } from './targets.js';
+export type * from './framework/components.js';
+export type { ExtensionModel } from './framework/model.js';
 export { batch, computed, effect, signal, untracked };
 export type { ReadonlySignal, Signal };
-export type { Api } from './api.ts';
-export type { UIExtensionTarget } from './targets.ts';
+export type { Api } from './api.js';
+export type { UIExtensionTarget } from './targets.js';
 /**
  * Declares a target's module, rendered with React. Returns the module's
  * default export.
@@ -73,69 +73,69 @@ export declare function useSignalEffect(callback: () => void | (() => void)): vo
  * unmount. Read its signals with {@link useSignalValue}.
  */
 export declare function useModel<Model, ModelApi extends Api<UIExtensionTarget, unknown> = Api>(create: (api: ModelApi) => Model, dependencies?: readonly unknown[]): Model;
-export declare const Stack: FunctionComponent<import("./preact.ts").AttributeProps<import("./elements.ts").StackAttributes> & import("./preact.ts").SlotProps & {
+export declare const Stack: FunctionComponent<import("./preact.js").AttributeProps<import("./elements.js").StackAttributes> & import("./preact.js").SlotProps & {
     children?: ComponentChildren;
 }>;
-export declare const Grid: FunctionComponent<import("./preact.ts").AttributeProps<import("./elements.ts").GridAttributes> & import("./preact.ts").SlotProps & {
+export declare const Grid: FunctionComponent<import("./preact.js").AttributeProps<import("./elements.js").GridAttributes> & import("./preact.js").SlotProps & {
     children?: ComponentChildren;
 }>;
-export declare const Section: FunctionComponent<import("./preact.ts").AttributeProps<import("./elements.ts").SectionAttributes> & import("./preact.ts").SlotProps & {
+export declare const Section: FunctionComponent<import("./preact.js").AttributeProps<import("./elements.js").SectionAttributes> & import("./preact.js").SlotProps & {
     children?: ComponentChildren;
 }>;
-export declare const Heading: FunctionComponent<import("./preact.ts").AttributeProps<import("./elements.ts").HeadingAttributes> & import("./preact.ts").SlotProps & {
+export declare const Heading: FunctionComponent<import("./preact.js").AttributeProps<import("./elements.js").HeadingAttributes> & import("./preact.js").SlotProps & {
     children?: ComponentChildren;
 }>;
-export declare const Text: FunctionComponent<import("./preact.ts").AttributeProps<import("./elements.ts").TextAttributes> & import("./preact.ts").SlotProps & {
+export declare const Text: FunctionComponent<import("./preact.js").AttributeProps<import("./elements.js").TextAttributes> & import("./preact.js").SlotProps & {
     children?: ComponentChildren;
 }>;
-export declare const Link: FunctionComponent<import("./preact.ts").AttributeProps<import("./elements.ts").LinkAttributes> & import("./preact.ts").SlotProps & {
+export declare const Link: FunctionComponent<import("./preact.js").AttributeProps<import("./elements.js").LinkAttributes> & import("./preact.js").SlotProps & {
     children?: ComponentChildren;
 }>;
-export declare const Button: FunctionComponent<import("./preact.ts").AttributeProps<import("./elements.ts").ButtonAttributes> & import("./preact.ts").EventProps<import("./elements.ts").ButtonEvents> & import("./preact.ts").SlotProps & {
+export declare const Button: FunctionComponent<import("./preact.js").AttributeProps<import("./elements.js").ButtonAttributes> & import("./preact.js").EventProps<import("./elements.js").ButtonEvents> & import("./preact.js").SlotProps & {
     children?: ComponentChildren;
 }>;
-export declare const Banner: FunctionComponent<import("./preact.ts").AttributeProps<import("./elements.ts").BannerAttributes> & import("./preact.ts").SlotProps & {
+export declare const Banner: FunctionComponent<import("./preact.js").AttributeProps<import("./elements.js").BannerAttributes> & import("./preact.js").SlotProps & {
     children?: ComponentChildren;
 }>;
-export declare const Badge: FunctionComponent<import("./preact.ts").AttributeProps<import("./elements.ts").BadgeAttributes> & import("./preact.ts").SlotProps & {
+export declare const Badge: FunctionComponent<import("./preact.js").AttributeProps<import("./elements.js").BadgeAttributes> & import("./preact.js").SlotProps & {
     children?: ComponentChildren;
 }>;
-export declare const Image: FunctionComponent<import("./preact.ts").AttributeProps<import("./elements.ts").ImageAttributes> & import("./preact.ts").SlotProps & {
+export declare const Image: FunctionComponent<import("./preact.js").AttributeProps<import("./elements.js").ImageAttributes> & import("./preact.js").SlotProps & {
     children?: ComponentChildren;
 }>;
-export declare const Embed: FunctionComponent<import("./preact.ts").AttributeProps<import("./elements.ts").EmbedAttributes> & import("./preact.ts").SlotProps & {
+export declare const Embed: FunctionComponent<import("./preact.js").AttributeProps<import("./elements.js").EmbedAttributes> & import("./preact.js").SlotProps & {
     children?: ComponentChildren;
 }>;
-export declare const Form: FunctionComponent<import("./preact.ts").AttributeProps<import("./elements.ts").FormAttributes> & import("./preact.ts").EventProps<import("./elements.ts").FormEvents> & import("./preact.ts").SlotProps & {
+export declare const Form: FunctionComponent<import("./preact.js").AttributeProps<import("./elements.js").FormAttributes> & import("./preact.js").EventProps<import("./elements.js").FormEvents> & import("./preact.js").SlotProps & {
     children?: ComponentChildren;
 }>;
-export declare const TextField: FunctionComponent<import("./preact.ts").AttributeProps<import("./elements.ts").TextFieldAttributes> & import("./preact.ts").EventProps<import("./elements.ts").TextFieldEvents> & import("./preact.ts").SlotProps & {
+export declare const TextField: FunctionComponent<import("./preact.js").AttributeProps<import("./elements.js").TextFieldAttributes> & import("./preact.js").EventProps<import("./elements.js").TextFieldEvents> & import("./preact.js").SlotProps & {
     children?: ComponentChildren;
 }>;
-export declare const Select: FunctionComponent<import("./preact.ts").AttributeProps<import("./elements.ts").SelectAttributes> & import("./preact.ts").EventProps<import("./elements.ts").SelectEvents> & import("./preact.ts").SlotProps & {
+export declare const Select: FunctionComponent<import("./preact.js").AttributeProps<import("./elements.js").SelectAttributes> & import("./preact.js").EventProps<import("./elements.js").SelectEvents> & import("./preact.js").SlotProps & {
     children?: ComponentChildren;
 }>;
-export declare const Option: FunctionComponent<import("./preact.ts").AttributeProps<import("./elements.ts").OptionAttributes> & import("./preact.ts").SlotProps & {
+export declare const Option: FunctionComponent<import("./preact.js").AttributeProps<import("./elements.js").OptionAttributes> & import("./preact.js").SlotProps & {
     children?: ComponentChildren;
 }>;
-export declare const Switch: FunctionComponent<import("./preact.ts").AttributeProps<import("./elements.ts").SwitchAttributes> & import("./preact.ts").EventProps<import("./elements.ts").SwitchEvents> & import("./preact.ts").SlotProps & {
+export declare const Switch: FunctionComponent<import("./preact.js").AttributeProps<import("./elements.js").SwitchAttributes> & import("./preact.js").EventProps<import("./elements.js").SwitchEvents> & import("./preact.js").SlotProps & {
     children?: ComponentChildren;
 }>;
-export declare const DisclosureGroup: FunctionComponent<import("./preact.ts").AttributeProps<import("./elements.ts").DisclosureGroupAttributes> & import("./preact.ts").SlotProps & {
+export declare const DisclosureGroup: FunctionComponent<import("./preact.js").AttributeProps<import("./elements.js").DisclosureGroupAttributes> & import("./preact.js").SlotProps & {
     children?: ComponentChildren;
 }>;
-export declare const Disclosure: FunctionComponent<import("./preact.ts").AttributeProps<import("./elements.ts").DisclosureAttributes> & import("./preact.ts").EventProps<import("./elements.ts").DisclosureEvents> & import("./preact.ts").SlotProps & {
+export declare const Disclosure: FunctionComponent<import("./preact.js").AttributeProps<import("./elements.js").DisclosureAttributes> & import("./preact.js").EventProps<import("./elements.js").DisclosureEvents> & import("./preact.js").SlotProps & {
     children?: ComponentChildren;
 }>;
-export declare const DetailRow: FunctionComponent<import("./preact.ts").AttributeProps<import("./elements.ts").DetailRowAttributes> & import("./preact.ts").SlotProps & {
+export declare const DetailRow: FunctionComponent<import("./preact.js").AttributeProps<import("./elements.js").DetailRowAttributes> & import("./preact.js").SlotProps & {
     children?: ComponentChildren;
 }>;
-export declare const DetailRowSkeleton: FunctionComponent<import("./preact.ts").AttributeProps<import("./elements.ts").DetailRowSkeletonAttributes> & import("./preact.ts").SlotProps & {
+export declare const DetailRowSkeleton: FunctionComponent<import("./preact.js").AttributeProps<import("./elements.js").DetailRowSkeletonAttributes> & import("./preact.js").SlotProps & {
     children?: ComponentChildren;
 }>;
-export declare const SkeletonText: FunctionComponent<import("./preact.ts").AttributeProps<import("./elements.ts").SkeletonTextAttributes> & import("./preact.ts").SlotProps & {
+export declare const SkeletonText: FunctionComponent<import("./preact.js").AttributeProps<import("./elements.js").SkeletonTextAttributes> & import("./preact.js").SlotProps & {
     children?: ComponentChildren;
 }>;
-export declare const SkeletonHeading: FunctionComponent<import("./preact.ts").AttributeProps<import("./elements.ts").SkeletonHeadingAttributes> & import("./preact.ts").SlotProps & {
+export declare const SkeletonHeading: FunctionComponent<import("./preact.js").AttributeProps<import("./elements.js").SkeletonHeadingAttributes> & import("./preact.js").SlotProps & {
     children?: ComponentChildren;
 }>;

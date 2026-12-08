@@ -5,4 +5,4 @@
  */
 export declare function types({ root }?: {
     root?: string;
-}): Promise<import("../build.ts").GeneratedTypes[]>;
+}): Promise<import("../build.js").GeneratedTypes[]>;

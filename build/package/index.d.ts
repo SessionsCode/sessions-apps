@@ -7,10 +7,10 @@
  *   components and hooks.
  * - The `sessions` command (this package's bin): sign in, build, push, publish.
  */
-export type { Api, ApiSerialization, ApiVersion, BusinessSessionDetailsBlockApi, ExtensionIdentity, GraphQLDocument, GraphQLError, GraphQLOperation, LocalizationApi, MutateApi, MutateResult, MutationApi, PublicSessionDetailListRowApi, RenderExtension, RenderTarget, SandboxApi, SessionSubjectApi, StandardApi, TargetApi, TargetCapabilities, ToastOptions, TranslationDictionary, TranslationReplacements, TranslationValue, Translations, UiApi, } from './api.ts';
-export { API_VERSION } from './api.ts';
-export { extension } from './extension.ts';
-export { UI_EXTENSION_TARGETS, isUIExtensionTarget, targetSlot, targetSurface, type UIExtensionSlot, type UIExtensionSurface, type UIExtensionTarget, } from './targets.ts';
-export type { AppConfiguration, ExtensionConfiguration, ExtensionTargetConfiguration, } from './config.ts';
-export { APP_CONFIGURATION_FILE, EXTENSION_CONFIGURATION_FILE, } from './config.ts';
-export * from './elements.ts';
+export type { Api, ApiSerialization, ApiVersion, BusinessSessionDetailsBlockApi, ExtensionIdentity, GraphQLDocument, GraphQLError, GraphQLOperation, LocalizationApi, MutateApi, MutateResult, MutationApi, PublicSessionDetailListRowApi, RenderExtension, RenderTarget, SandboxApi, SessionSubjectApi, StandardApi, TargetApi, TargetCapabilities, ToastOptions, TranslationDictionary, TranslationReplacements, TranslationValue, Translations, UiApi, } from './api.js';
+export { API_VERSION } from './api.js';
+export { extension } from './extension.js';
+export { UI_EXTENSION_TARGETS, isUIExtensionTarget, targetSlot, targetSurface, type UIExtensionSlot, type UIExtensionSurface, type UIExtensionTarget, } from './targets.js';
+export type { AppConfiguration, ExtensionConfiguration, ExtensionTargetConfiguration, } from './config.js';
+export { APP_CONFIGURATION_FILE, EXTENSION_CONFIGURATION_FILE, } from './config.js';
+export * from './elements.js';

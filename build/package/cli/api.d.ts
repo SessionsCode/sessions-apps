@@ -1,4 +1,4 @@
-import { PrintableError } from './ui.ts';
+import { PrintableError } from './ui.js';
 export interface GraphQLResult<Data> {
     data?: Data | null;
     errors?: {
