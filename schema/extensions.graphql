@@ -1,0 +1,204 @@
+"""
+The GraphQL API a UI extension talks to from inside its sandbox — through
+`api.query` (the extension's *live query*: a GraphQL query the developer ships
+with a target, which Sessions stores, runs for them, and re-runs as the data
+changes) and `api.mutate` (an ad-hoc mutation). It is deliberately small and
+*scoped*: every operation runs as one extension instance, for one business, and
+— when the target has one — beside one subject (a session). The host attributes
+the request to the extension, so an extension never handles a credential.
+
+Executed at `/@<handle>/api/graphql/extensions` on the business and public
+hosts. Distinct from the public and business HTTP APIs, which are documented
+separately.
+"""
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+"An ISO 8601 date-time string, e.g. `2026-09-24T18:30:00.000Z`."
+scalar DateTime
+
+"An absolute `http(s)` URL."
+scalar URL
+
+"A reference to another node by its id."
+input EntityRef {
+  id: ID!
+}
+
+type OperationError {
+  "The argument that caused the error, or null for the operation as a whole."
+  field: String
+  message: String!
+}
+
+"""
+Where in the Sessions UI an extension renders, e.g. `business.session.details.block`
+or `public.session.detail-list.row` — the names an extension declares in
+`sessions.extension.json`.
+"""
+scalar UIExtensionTarget
+
+type Query {
+  "The extension instance this operation runs as."
+  extension: ExtensionContext!
+  "The business the extension is rendering for."
+  business: Business!
+  """
+  The session the extension renders beside. Set for the
+  `business.session.details.block` and `public.session.detail-list.row`
+  targets; null for a target with no session subject.
+  """
+  session: Session
+  """
+  The person looking at the extension. Null for an anonymous visitor on a
+  public target; always set on an admin target.
+  """
+  viewer: Viewer
+}
+
+"Which extension is asking, and where it is rendering."
+type ExtensionContext {
+  "The `UIExtensionInstance` id the host rendered."
+  id: ID!
+  target: UIExtensionTarget!
+  "The extension API version the running module declared."
+  apiVersion: String!
+  app: App!
+  extension: AppExtension!
+}
+
+type App {
+  id: ID!
+  handle: String!
+  name: String!
+}
+
+type AppExtension {
+  id: ID!
+  handle: String!
+  name: String!
+}
+
+type Business {
+  id: ID!
+  handle: String!
+  name: String!
+  "IANA timezone identifier the business schedules in, e.g. `America/Toronto`."
+  timezone: String!
+  "The business's public page."
+  url: URL!
+}
+
+type Session {
+  id: ID!
+  startAt: DateTime
+  endAt: DateTime
+  isCancelled: Boolean!
+  activity: Activity!
+  """
+  One metadata field on the session, by its reverse-DNS name. Falls back to
+  the activity's field of the same name when the session stores nothing under
+  it, the way the buyer-facing surfaces read it. Null when neither does — and
+  when the app may not read the name:
+
+  - an app reads its own `app.<app handle>.…` names on every target;
+  - a `default` (Sessions-owned) app also reads any name on a `business.*`
+    target, and Sessions' public names (`website.sessions.…` and the
+    well-known `sessions.…` fields) on a `public.*` target.
+
+  A legacy `sessions.website.…` name reads the `website.sessions.…` row.
+  """
+  metadata(name: String!): MetadataField
+  """
+  The music playlist attached to the session, resolved from Sessions' own
+  `website.sessions.<service>.playlist.id` metadata (`spotify`,
+  `apple-music`, `youtube`; the first that holds a usable value wins). Null
+  when none does. Selecting `name` looks the playlist up on the streaming
+  service (cached, best-effort).
+  """
+  playlist: SessionPlaylist
+  "The buyer-facing session page."
+  url: URL!
+}
+
+type Activity {
+  id: ID!
+  name: String!
+  "The activity type, e.g. `yoga`, `basketball`, `music.lesson`."
+  type: String
+  """
+  One metadata field on the activity, by its reverse-DNS name. Null when none
+  is stored, or when the app may not read the name — the same rule as
+  `Session.metadata`.
+  """
+  metadata(name: String!): MetadataField
+}
+
+"""
+A metadata field stored on a resource under one reverse-DNS name. A scalar
+field has one value; a list field has several, in order.
+"""
+type MetadataField {
+  name: String!
+  "The first (for a scalar field, the only) stored value."
+  value: String
+  "Every stored value, in order."
+  values: [String!]!
+}
+
+"The external music streaming service hosting a session playlist."
+enum SessionPlaylistService {
+  spotify
+  appleMusic
+  youtube
+}
+
+"A music playlist a business attached to a session."
+type SessionPlaylist {
+  service: SessionPlaylistService!
+  "The playlist's public page on the streaming service."
+  url: URL!
+  """
+  The playlist's display name, looked up on the service. Null when it is
+  private, deleted, or the lookup fails — fall back to a generic label.
+  """
+  name: String
+}
+
+type Viewer {
+  id: ID!
+  name: String!
+  "Whether the viewer is on the business's staff."
+  isStaff: Boolean!
+}
+
+type Mutation {
+  """
+  Store one scalar metadata value on the session or activity the extension
+  renders beside. An app may only write names under its own namespace,
+  `app.<app handle>.…` — a `default` (Sessions-owned) app may write any name.
+  Requires a staff viewer.
+  """
+  setMetadata(
+    owner: EntityRef!
+    name: String!
+    value: String!
+  ): SetMetadataResult!
+  """
+  Remove a metadata value the extension's app owns. Same namespace rule as
+  `setMetadata`. Requires a staff viewer.
+  """
+  deleteMetadata(owner: EntityRef!, name: String!): DeleteMetadataResult!
+}
+
+type SetMetadataResult {
+  value: String
+  errors: [OperationError!]!
+}
+
+type DeleteMetadataResult {
+  deleted: Boolean!
+  errors: [OperationError!]!
+}

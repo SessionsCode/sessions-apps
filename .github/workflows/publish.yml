@@ -1,0 +1,118 @@
+name: Publish
+
+# Publishes a release of this package to npm (`@sessions.code/apps`) and JSR
+# (`@sessions/apps`) when its `v<version>` tag is pushed. Both registries
+# authenticate this workflow with OpenID Connect (trusted publishing), so no
+# token is stored anywhere, and npm attaches a provenance statement linking
+# the package to this repository and run. A version already on a registry is
+# skipped, so re-running is safe.
+#
+# GitHub-hosted runners on purpose: npm's trusted publishing doesn't accept
+# self-hosted ones.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The release tag to publish, e.g. v0.1.1
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  npm:
+    name: npm
+    if: github.repository == 'SessionsCode/sessions-apps'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      # Only a release tag publishes, and only the version it names: a
+      # dispatch can't publish a branch, a commit or a mismatched manifest.
+      - name: Check the release tag
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if ! [[ "${TAG}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::${TAG} is not a release tag (v<major>.<minor>.<patch>)."
+            exit 1
+          fi
+          version="$(node -p "require('./package.json').version")"
+          if [ "v${version}" != "${TAG}" ]; then
+            echo "::error::${TAG} holds version ${version}."
+            exit 1
+          fi
+      # Trusted publishing needs npm 11.5.1 or later. Pinned, like every tool
+      # this job runs, because the job can mint a publishing token.
+      - name: Use npm 11.5.1 or later
+        run: |
+          if ! node -e 'const [a, b, c] = process.argv[1].split(".").map(Number); process.exit(a > 11 || (a === 11 && (b > 5 || (b === 5 && c >= 1))) ? 0 : 1)' "$(npm --version)"; then
+            npm install --global npm@11.21.3
+          fi
+          npm --version
+      - name: Publish to npm
+        run: |
+          name="$(node -p "require('./package.json').name")"
+          version="$(node -p "require('./package.json').version")"
+          if npm view "${name}@${version}" version > /dev/null 2>&1; then
+            echo "${name}@${version} is already on npm."
+          else
+            npm publish --access public
+          fi
+
+  jsr:
+    name: JSR
+    if: github.repository == 'SessionsCode/sessions-apps'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Check the release tag
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if ! [[ "${TAG}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::${TAG} is not a release tag (v<major>.<minor>.<patch>)."
+            exit 1
+          fi
+          version="$(node -p "require('./package.json').version")"
+          if [ "v${version}" != "${TAG}" ]; then
+            echo "::error::${TAG} holds version ${version}."
+            exit 1
+          fi
+      - name: Publish to JSR
+        run: |
+          name="$(node -p "require('./jsr.json').name")"
+          version="$(node -p "require('./jsr.json').version")"
+          if curl --silent --fail --output /dev/null "https://jsr.io/${name}/${version}_meta.json"; then
+            echo "${name}@${version} is already on JSR."
+          else
+            # `jsr publish` resolves every import, the optional Preact and
+            # React peers included (they are the dev dependencies).
+            npm install --ignore-scripts --no-audit --no-fund --no-package-lock
+            # The compiled modules carry their own `.d.ts` (`@ts-self-types`);
+            # the element registry's `declare global` is what JSR calls a slow
+            # type. `--allow-dirty`: the install above leaves `node_modules/`
+            # in the checkout, and `publish.include` keeps it out. Pinned
+            # because this job can mint a publishing token.
+            npx --yes jsr@0.16.1 publish --allow-slow-types --allow-dirty
+          fi

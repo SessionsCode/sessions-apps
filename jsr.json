@@ -1,0 +1,28 @@
+{
+  "name": "@sessions/apps",
+  "version": "0.1.1",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./build/package/index.js",
+    "./preact": "./build/package/preact.js",
+    "./react": "./build/package/react.js",
+    "./elements": "./build/package/elements.js",
+    "./element-definitions": "./build/package/element-definitions.js",
+    "./targets": "./build/package/targets.js",
+    "./api": "./build/package/api.js",
+    "./localization": "./build/package/localization.js",
+    "./config": "./build/package/config.js",
+    "./cli": "./build/package/cli/index.js",
+    "./cli/handoff": "./build/package/cli/handoff.js"
+  },
+  "publish": {
+    "include": [
+      "build/package/**/*.js",
+      "build/package/**/*.d.ts",
+      "schema/extensions.graphql",
+      "README.md",
+      "LICENSE",
+      "NOTICE"
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "name": "@sessions.code/apps",
+  "description": "Build apps for Sessions: the extension API, the sessions-* elements, Preact and React bindings, and the `sessions` command line.",
+  "type": "module",
+  "version": "0.1.1",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/SessionsCode/sessions-apps#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SessionsCode/sessions-apps.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SessionsCode/sessions-apps/issues"
+  },
+  "bin": {
+    "sessions": "bin/sessions.js"
+  },
+  "files": [
+    "build/package",
+    "bin",
+    "schema",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "sideEffects": [
+    "./build/package/elements.js",
+    "./build/package/index.js",
+    "./build/package/framework/react-dom-shim.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./build/package/index.d.ts",
+      "default": "./build/package/index.js"
+    },
+    "./preact": {
+      "types": "./build/package/preact.d.ts",
+      "default": "./build/package/preact.js"
+    },
+    "./react": {
+      "types": "./build/package/react.d.ts",
+      "default": "./build/package/react.js"
+    },
+    "./elements": {
+      "types": "./build/package/elements.d.ts",
+      "default": "./build/package/elements.js"
+    },
+    "./element-definitions": {
+      "types": "./build/package/element-definitions.d.ts",
+      "default": "./build/package/element-definitions.js"
+    },
+    "./targets": {
+      "types": "./build/package/targets.d.ts",
+      "default": "./build/package/targets.js"
+    },
+    "./api": {
+      "types": "./build/package/api.d.ts",
+      "default": "./build/package/api.js"
+    },
+    "./localization": {
+      "types": "./build/package/localization.d.ts",
+      "default": "./build/package/localization.js"
+    },
+    "./config": {
+      "types": "./build/package/config.d.ts",
+      "default": "./build/package/config.js"
+    },
+    "./cli": {
+      "types": "./build/package/cli/index.d.ts",
+      "default": "./build/package/cli/index.js"
+    },
+    "./cli/handoff": {
+      "types": "./build/package/cli/handoff.d.ts",
+      "default": "./build/package/cli/handoff.js"
+    }
+  },
+  "dependencies": {
+    "@preact/signals-core": "^1.14.4",
+    "@quilted/threads": "^4.1.0",
+    "@remote-dom/core": "^1.12.0",
+    "esbuild": "^0.28.1",
+    "graphql": "^17.0.1"
+  },
+  "peerDependencies": {
+    "preact": ">=10.19",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "preact": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "preact": "^10.29.2",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
